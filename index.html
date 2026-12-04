@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161d19">
+  <meta name="description" content="Step through the front door of Zach and Nono’s Kensington home and discover their photographs in five panoramic rooms.">
+  <title>Zach &amp; Nono’s Home</title>
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="collections.js"></script>
+  <script defer src="panorama.js"></script>
+  <script defer src="room-art.js"></script>
+  <script defer src="house.js"></script>
+</head>
+<body>
+  <main aria-label="Zach and Nono’s house tour">
+    <header id="room-controls" aria-label="House navigation">
+      <div class="room-picker" id="room-picker">
+        <button id="room-toggle" type="button" aria-expanded="false" aria-controls="room-list">
+          <span class="picker-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>
+            Rooms
+          </span>
+        </button>
+        <nav id="room-list" aria-label="Choose a location" hidden></nav>
+      </div>
+      <h1 id="room-name" aria-live="polite">Zach &amp; Nono’s Home</h1>
+      <div class="room-move" role="group" aria-label="Previous and next locations">
+        <button id="back-room" type="button" aria-label="Go to The Study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <button id="next-room" type="button" aria-label="Go to The Sitting Room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+      </div>
+    </header>
+    <div id="scene">
+      <div id="inside" aria-label="Room panorama" inert>
+        <div id="panorama" aria-hidden="true"></div>
+        <div id="memories" role="group" aria-label="Photographs in the room"></div>
+      </div>
+      <div id="exterior">
+        <div id="facade-plane">
+          <img class="facade" src="art/exterior-night.webp" alt="A brick Kensington townhouse at dusk, with glowing sash windows and a dark green front door." fetchpriority="high" draggable="false">
+          <div id="jamb"><div id="door-leaf"><img src="art/exterior-night.webp" alt="" draggable="false"></div></div>
+          <button id="door-target" type="button" aria-label="Step through the front door"></button>
+        </div>
+        <div class="sky-shade"></div>
+      </div>
+      <div id="transition-shade" aria-hidden="true"></div>
+      <span class="sr-only" role="status" id="arrival"></span>
+    </div>
+    <div id="walk" aria-hidden="true"><i></i><i></i></div>
+  </main>
+  <dialog id="lightbox" aria-label="Photograph">
+    <button class="scene-button close-photo" id="close-photo" type="button" aria-label="Close photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="photo-stage" id="photo-stage"><img id="full-photo" alt="" draggable="false"></div>
+    <button class="scene-button photo-prev" id="photo-prev" type="button" aria-label="Previous photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <button class="scene-button photo-next" id="photo-next" type="button" aria-label="Next photograph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    <span id="photo-count" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to step inside and explore the rooms.</p></noscript>
+</body>
+</html>
